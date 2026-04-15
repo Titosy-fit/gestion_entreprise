@@ -12,23 +12,74 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
-
 model User {
-  id        Int     @id @default(autoincrement())
-  name      String   
-  matricule String
-  email     String  @unique
-  password  String
+  id                Int     @id @default(autoincrement())
+  name              String
+  matricule         String
+  email             String  @unique
+  password          String
+  phone             String?
+  emploi            String?
+  sexe              String?
+  situationMaritale String?
+  age               Int?
+  photo             String?   // <-- ajout pour la photo
 }
+
 
 model PendingUser {
-  id        Int      @id @default(autoincrement())
-  name      String
-  matricule String
-  email     String   @unique
-  password  String
-  token     String   @unique
-  createdAt DateTime @default(now())
+  id               Int      @id @default(autoincrement())
+  name             String
+  matricule        String
+  email            String   @unique
+  password         String
+  token            String   @unique
+  createdAt        DateTime @default(now())
+  phone            String?
+  emploi           String?
+  sexe             String?
+  situationMaritale String?
+  age              Int?
 }
 
+model Item {
+  id        Int      @id @default(autoincrement())
+  nom       String
+  categorie String
+  type      String   // "Produit" ou "Service"
+  prix      String
+  image     String
+  createdAt DateTime @default(now())
+}
+model Project {
+  id           String        @id @default(cuid())
+  titre        String
+  description  String
+  dateCreation DateTime      @default(now())
+  dateEcheance DateTime
+  statut       ProjectStatus @default(EN_COURS)
+  tasks        Task[]
+}
 
+model Task {
+  id        String   @id @default(cuid())
+  titre     String
+  assigne   String
+  statut    TaskStatus @default(A_FAIRE)
+  project   Project   @relation(fields: [projectId], references: [id])
+  projectId String
+}
+
+enum ProjectStatus {
+  EN_COURS
+  TERMINE
+  EN_PAUSE
+  REJETE
+}
+
+enum TaskStatus {
+  A_FAIRE
+  EN_COURS
+  EN_PAUSE
+  TERMINE
+}

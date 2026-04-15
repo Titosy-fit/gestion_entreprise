@@ -52,11 +52,6 @@
 //       return NextResponse.json({ message: "Connexion réussie ✅" }, { status: 200 });
 //     }
 
-//     return NextResponse.json({ error: "Identifiants invalides" }, { status: 401 });
-//   } catch (err: any) {
-//     return NextResponse.json({ error: err.message }, { status: 500 });
-//   }
-// }
 import { NextResponse } from "next/server";
 import { PrismaClient } from "@prisma/client";
 

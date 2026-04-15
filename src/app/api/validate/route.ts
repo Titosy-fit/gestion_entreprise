@@ -27,13 +27,18 @@ export async function GET(req: Request) {
       );
     }
 
-    // Déplacer vers la table User
+    // Déplacer vers la table User avec tous les champs
     await prisma.user.create({
       data: {
         name: pendingUser.name,
         matricule: pendingUser.matricule,
         email: pendingUser.email,
-        password: pendingUser.password, // ⚠️ à hasher avant en prod !
+        password: pendingUser.password, // ⚠️ Hasher en prod !
+        emploi: pendingUser.emploi,
+        phone: pendingUser.phone,
+        age: pendingUser.age,
+        sexe: pendingUser.sexe,
+        situationMaritale: pendingUser.situationMaritale,
       },
     });
 
@@ -42,7 +47,6 @@ export async function GET(req: Request) {
       where: { token },
     });
 
-    // Répondre avec succès
     return NextResponse.json(
       { message: "Compte validé avec succès 🎉" },
       { status: 200 }
